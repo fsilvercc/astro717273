@@ -11,6 +11,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){warned=
 const rec=(u,q)=>S[u+'/'+q];
 const need=r=>!!r&&!r.x&&(!r.f||r.c==='guess'||r.c==='no');   // 需要再練
 const ids=u=>u.st.flatMap(s=>s.q);
+const rocket='<svg viewBox="0 0 60 60" aria-hidden="true"><g transform="translate(27 30) rotate(90) scale(.27)"><path d="M-22 62q22 70 44 0z" fill="#FF7A66"/><path d="M-34 60q-10-90 34-140 44 50 34 140z" fill="#FFF6E0" stroke="#17163B" stroke-width="6"/><path d="M-34 24l-30 46 30-8zM34 24l30 46-30-8z" fill="#FF7A66"/><circle cy="-14" r="17" fill="#4FA8E8"/></g></svg>';
 function review(){const a=[];D.units.forEach(u=>ids(u).forEach(q=>{if(need(rec(u.id,q)))a.push([u.id,q])}));return a}
 function stat(u,list){let d=0,f=0,n=0;list.forEach(q=>{const r=rec(u,q);if(r){d++;if(r.f)f++;if(need(r))n++}});return{d,f,n,t:list.length}}
 function head(t,back,cnt){bar.innerHTML=`<div class="bar">${back?`<a class="btn" href="${back}">返回</a>`:''}<span class="ttl">${t}</span>${cnt?`<span class="cnt">${cnt}</span>`:''}</div>`;document.title=t.replace(/<[^>]+>/g,'')+'｜國中自然歷屆試題自學'}
@@ -20,9 +21,9 @@ const go=h=>{if(location.hash===h)route();else location.hash=h};
 /* 首頁 */
 function home(){
  head('國中自然歷屆試題自學');const n=review().length;
- show(`<h1>7-1～7-3 歷屆試題自學</h1><p class="lead">歷屆會考與基測試題。每題有兩次作答機會，作答後會顯示解析與圖表。</p>
- ${D.units.map(u=>{const s=stat(u.id,ids(u));return`<article class="unit box"><h2>${u.id}　${u.t}</h2>
- <p class="sub">已完成 ${s.d}／${s.t} 題${s.d?`，第一次就答對 ${Math.round(s.f/s.d*100)}%`:''}</p><a class="btn y" href="#u-${u.id}">${s.d?'繼續':'開始'}</a><div class="meter" role="img" aria-label="完成 ${s.d} 題，共 ${s.t} 題"><i style="width:${s.d/s.t*100}%"></i></div></article>`}).join('')}
+ show(`<section class="hero"><div><h1>7-1～7-3<br>歷屆試題自學</h1><p class="lead">歷屆會考與基測試題，每題有兩次作答機會，作答後會顯示解析與圖表。</p></div>${D.hero}</section><div class="units">
+ ${D.units.map(u=>{const s=stat(u.id,ids(u));return`<article class="unit"><div class="hd">${u.i}<div><small>${u.id}</small><h2>${u.t}</h2></div></div>
+ <p class="sub">已完成 ${s.d}／${s.t} 題${s.d?`，第一次就答對 ${Math.round(s.f/s.d*100)}%`:''}</p><a class="btn y" href="#u-${u.id}">${s.d?'繼續':'開始'}</a><div class="meter" role="img" aria-label="完成 ${s.d} 題，共 ${s.t} 題"><i style="width:${s.d/s.t*100}%"></i></div></article>`}).join('')}</div>
  <section class="tools"><div class="row"><a class="btn" href="#review">錯題再練（${n} 題）</a><button class="btn" id="rs">全部重置</button></div>
  <p class="sub" style="margin-top:12px">作答紀錄只存在這台裝置的瀏覽器裡，換裝置或清除瀏覽資料就會消失。</p></section>`);
  $('#rs').onclick=()=>ask('要清除全部作答紀錄嗎？','三個單元的進度和錯題都會歸零，無法復原。','清除紀錄',()=>{S={};save();home()});
@@ -34,7 +35,7 @@ const short=(u,q)=>q[0]==='q'?q.slice(1):'題組'+(q.includes('_')?q.slice(1).re
 function unit(u){
  head(`${u.id} ${u.t}`,'#home');
  show(`<h1>${u.id}　${u.t}</h1><ol class="list">${u.st.map((s,i)=>{const t=stat(u.id,s.q),nx=s.q.findIndex(q=>!rec(u.id,q));
- return`<li class="box"><div><h2>${i+1}. ${s.n}</h2><p class="sub">已完成 ${t.d}／${t.t} 題${t.n?`，${t.n} 題要再練`:''}</p></div>
+ return`<li class="box" style="--st:${s.c}"><div class="ic">${s.i}</div><div><h2>${i+1}. ${s.n}</h2><p class="sub">已完成 ${t.d}／${t.t} 題${t.n?`，${t.n} 題要再練`:''}</p></div>
  <div class="row"><a class="btn" href="#c-${u.id}-${i}">重點整理</a><a class="btn y" href="${t.d===t.t?`#d-${u.id}-${i}`:`#q-${u.id}-${i}-${nx}`}">${t.d===t.t?'看成績':t.d?'繼續作答':'開始作答'}</a></div>
  <div class="dots">${s.q.map((q,j)=>{const r=rec(u.id,q);return`<a class="dot ${r?need(r)?'re':'ok':''}" href="#q-${u.id}-${i}-${j}" aria-label="${u.q[q].b}${r?need(r)?'，要再練':'，已完成':'，未作答'}">${short(u,q)}</a>`}).join('')}</div></li>`}).join('')}</ol>
  <p class="sub">數字是學習單原題號。綠色：已學會，紅色：要再練，白色：未作答。</p>`);
@@ -42,7 +43,7 @@ function unit(u){
 
 /* 重點整理 */
 function exHTML(e){return e.map(x=>`<figure class="ex">${x.s||table(x.t,x.hi)}<figcaption>${x.c}</figcaption></figure>`).join('')}
-function conHTML(s){return`<section class="sum box"><h1>${s.n}</h1>${s.p?`<ul class="pts">${s.p.map(p=>`<li><b>${p[0]}</b>：${p[1]}</li>`).join('')}</ul>`:''}${exHTML(s.e)}${s.tip?`<p style="margin-top:14px">${s.tip}</p>`:''}</section>`}
+function conHTML(s){return`<section class="sum box" style="--st:${s.c}"><div class="sh"><span class="ic">${s.i}</span><h1>${s.n}</h1></div>${s.p?`<ul class="pts">${s.p.map(p=>`<li><b>${p[0]}</b>：${p[1]}</li>`).join('')}</ul>`:''}${exHTML(s.e)}${s.tip?`<p style="margin-top:14px">${s.tip}</p>`:''}</section>`}
 function concept(u,i){const s=u.st[i];head(`${u.id} 重點整理`,`#u-${u.id}`);const nx=Math.max(0,s.q.findIndex(q=>!rec(u.id,q)));
  show(conHTML(s)+`<div class="row" style="margin-top:16px"><a class="btn y" href="#q-${u.id}-${i}-${nx}">開始作答</a></div>`)}
 
@@ -51,7 +52,8 @@ function table(t,hi=[]){return`<div class="tb"><table><tr>${t[0].map(c=>`<th sco
 function quiz(u,i,qid,o){ // o:{pos,total,next,back,review}
  const s=u.st[i],q=u.q[qid],old=o.review?null:rec(u.id,qid);let wrong=[],done=!!old,first=old?old.f:null;
  head(o.review?'錯題再練':`${u.id} ${s.n}`,o.back,`${o.pos}／${o.total}`);
- show(`<article class="paper box">${q.n?`<div class="intro">${q.n}</div>`:''}<div class="stem"><span class="no">${q.no}${q.no[0]==='('?'':'.'}</span><p><span id="st">${q.q}</span>${q.s?`<span class="src">〔${q.s}〕</span>`:''}</p></div>${q.m?`<p class="memo">${q.m}</p>`:''}
+ const pc=o.pos/o.total*100;
+ show(`<div class="fly" aria-hidden="true"><i style="width:${pc}%"></i><span style="left:${pc}%">${rocket}</span></div><article class="paper box">${q.n?`<div class="intro">${q.n}</div>`:''}<div class="stem"><span class="no">${q.no}${q.no[0]==='('?'':'.'}</span><p><span id="st">${q.q}</span>${q.s?`<span class="src">〔${q.s}〕</span>`:''}</p></div>${q.m?`<p class="memo">${q.m}</p>`:''}
  ${q.f?`<button class="fig" id="zm" aria-label="放大題目附圖"><img src="${q.f}" alt="${q.alt}"></button>`:''}${q.t?table(q.t):''}
  <div class="opts ${q.oi?'im':''}" id="op"></div></article><div id="fb" aria-live="polite"></div>`);
  const z=$('#zm');if(z)z.onclick=()=>{dlg.innerHTML=`<img src="${q.f}" alt="${q.alt}"><div class="x"><button class="btn">關閉</button></div>`;dlg.showModal();dlg.querySelector('button').onclick=()=>dlg.close()};
@@ -87,7 +89,7 @@ function station(u,i,j){const s=u.st[i],n=s.q.length;quiz(u,i,s.q[j],{pos:j+1,to
 /* 成績 */
 function result(u,i){const s=u.st[i],t=stat(u.id,s.q),p=t.d?Math.round(t.f/t.d*100):0;head(`${u.id} ${s.n}`,`#u-${u.id}`);
  const left=t.t-t.d,nx=s.q.findIndex(q=>!rec(u.id,q));
- show(`<section class="res box"><h1>${left?`還有 ${left} 題未作答`:'本主題已完成'}</h1><p class="big">${t.f}／${t.t}</p><p>第一次就答對的題數${t.d?`（${p}%）`:''}</p>
+ show(`<section class="res box"><div class="ic">${s.i}</div><h1>${left?`還有 ${left} 題未作答`:'本主題已完成'}</h1><p class="big">${t.f}／${t.t}</p><p>第一次就答對的題數${t.d?`（${p}%）`:''}</p>
  <p class="sub">${t.n?`有 ${t.n} 題要再練`:left?'':'沒有需要再練的題目'}</p>
  <div class="row">${left?`<a class="btn y" href="#q-${u.id}-${i}-${nx}">繼續作答</a>`:''}${t.n?`<a class="btn ${left?'':'y'}" href="#review">錯題再練</a>`:''}${!left&&i<u.st.length-1?`<a class="btn ${t.n?'':'y'}" href="#q-${u.id}-${i+1}-0">下一個主題</a>`:''}<a class="btn" href="#u-${u.id}">回主題列表</a></div></section>`)}
 

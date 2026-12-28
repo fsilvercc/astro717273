@@ -102,3 +102,38 @@ header .btn{background:transparent;border-color:#8C86DD;color:#FFF6E0}
 header .btn:hover{background:#252358}
 main>.row .btn.y{background:#FFC93C;border-color:#FFC93C;color:#17163B}
 :focus-visible{outline-color:#FFC93C}.box :focus-visible,dialog :focus-visible{outline-color:#1D4E89}
+/* 可愛版外框（題目卡 .paper 不套用） */
+:root{--round:'Huninn','PingFang TC','Microsoft JhengHei',sans-serif}
+main{max-width:940px}.bar{max-width:940px}
+h1,h2,.bar .ttl,.big{font-family:var(--round);font-weight:400}
+.btn{border-radius:99px;border-width:2px;padding:8px 20px;font-weight:700}
+.box{border-radius:24px;border:0}
+.hero{display:grid;align-items:center;gap:8px;padding:8px 0 20px}
+.hero h1{font-size:clamp(2.1rem,8vw,3.3rem);line-height:1.25}.hero .lead{margin:10px 0 0}
+.hero svg{width:100%;max-width:480px;height:auto;margin:0 auto}
+.units{display:grid;gap:16px}
+.unit{display:flex;flex-direction:column;gap:12px;margin:0;padding:20px;background:#252358;border:2px solid #4A4792;border-radius:28px;color:#FFF6E0}
+.unit .hd{display:flex;gap:14px;align-items:center}.unit .hd svg{width:76px;height:76px;flex:none}
+.unit small{color:#FFC93C;font-weight:700;font-size:1rem}.unit h2{font-size:1.4rem;line-height:1.35}
+.unit .sub{color:#CFCBEF}.unit .meter{height:12px;border-radius:9px;background:#17163B;order:-1}.unit .hd{order:-2}.unit .meter i{background:#FFC93C;border-radius:9px}
+.unit .btn{margin-top:auto}
+.unit .btn.y,.list .btn.y,.res .btn.y{background:#FFC93C;border-color:#FFC93C;color:#17163B}
+.unit .btn.y:hover,.list .btn.y:hover,.res .btn.y:hover,main>.row .btn.y:hover{background:#FFD768}
+.tools .btn{background:transparent;color:#FFF6E0;border-color:#8C86DD}.tools .btn:hover{background:#252358}
+.list li{grid-template-columns:64px 1fr;border-left:12px solid var(--st)}
+.list li .row,.list li .dots{grid-column:1/-1}.list h2{font-size:1.3rem}
+.ic{display:block;width:64px;height:64px;padding:5px;border-radius:50%;background:#17163B}.ic svg{display:block;width:100%;height:100%}
+.dot{border-radius:99px;border-width:2px}
+.sh{display:flex;gap:14px;align-items:center}.sum{border-top:12px solid var(--st)}dialog .sum{border-top:0}
+.res .ic{width:120px;height:120px;padding:10px;margin:0 auto 12px}.big{font-size:3.2rem;color:#1D4E89}
+.fly{position:relative;height:8px;border-radius:9px;background:#4A4792;margin:10px 20px 24px 0}
+.fly i{position:absolute;inset:0 auto 0 0;background:#FFC93C;border-radius:9px}
+.fly span{position:absolute;top:50%;width:36px;height:36px;transform:translate(-50%,-50%)}.fly svg{display:block}
+.paper{border-radius:12px}
+dialog{border-radius:24px}
+@media(min-width:700px){
+ .hero{grid-template-columns:1fr 1fr}.units{grid-template-columns:repeat(3,1fr)}
+ .unit .btn{min-width:0}
+ .list li{grid-template-columns:64px 1fr auto}.list li .row{grid-column:3;grid-row:1}
+}
+@media(min-width:700px){.unit{align-items:stretch}}
