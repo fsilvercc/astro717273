@@ -92,3 +92,13 @@ dialog .x{display:flex;justify-content:flex-end;margin-top:14px;gap:10px}
 @media print{header,.btn{display:none}}
 .ex td:first-child,.ex th:first-child{min-width:5.6em}
 @media(max-width:699px){th,td{padding:6px 7px}.ex svg{width:calc(100% + 24px);margin:0 -12px}}
+/* 星空背景：題目與解析仍是白底 */
+body{background-color:#17163B;color:#FFF6E0;background-image:radial-gradient(#fff6e0 1.4px,transparent 2px),radial-gradient(#fff6e088 1px,transparent 1.6px);background-size:190px 170px,110px 130px;background-position:20px 30px,70px 90px}
+.box,dialog,.btn{color:var(--ink)}
+.btn.y,.btn.on{color:#fff}
+header{background:#17163B;border-bottom-color:#4A4792}
+.bar .cnt,.lead,main>.sub,.tools .sub{color:#CFCBEF}
+header .btn{background:transparent;border-color:#8C86DD;color:#FFF6E0}
+header .btn:hover{background:#252358}
+main>.row .btn.y{background:#FFC93C;border-color:#FFC93C;color:#17163B}
+:focus-visible{outline-color:#FFC93C}.box :focus-visible,dialog :focus-visible{outline-color:#1D4E89}
